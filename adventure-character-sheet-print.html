@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brindlemoor Adventure: Character Sheet and Mechanics</title>
+<style>
+  @page { size: letter; margin: 0.5in; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #1a1a1a;
+    background: #fff;
+    margin: 0;
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+  .page { max-width: 7.5in; margin: 0 auto; padding: 0.3in; }
+  h1 {
+    font-size: 20pt;
+    text-align: center;
+    margin: 0 0 2px;
+    letter-spacing: 1px;
+  }
+  .subtitle { text-align: center; font-style: italic; margin: 0 0 10px; color: #444; }
+  h2 {
+    font-size: 12pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 2px;
+    margin: 14px 0 8px;
+  }
+  .field { border-bottom: 1px solid #1a1a1a; display: inline-block; min-width: 2.2in; height: 1.1em; vertical-align: bottom; }
+  .field.wide { min-width: 4.5in; }
+  .field.short { min-width: 0.6in; }
+  .row { margin: 8px 0; }
+  .hint { font-size: 8.5pt; color: #555; font-style: italic; }
+  .boxes { font-size: 14pt; letter-spacing: 4px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25in; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.15in; }
+  .box {
+    border: 1.5px solid #1a1a1a;
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+  .box h3 { font-size: 10pt; margin: 0 0 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-line { display: flex; justify-content: space-between; margin: 3px 0; }
+  .stat-line .field { min-width: 0.5in; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  th, td {
+    border: 1px solid #1a1a1a;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #e9e9e9; }
+  ol, ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  .page-break { page-break-before: always; }
+  .small { font-size: 9pt; }
+  .keep { page-break-inside: avoid; }
+  @media print {
+    body { font-size: 10pt; }
+    .page { padding: 0; max-width: none; }
+    .no-print { display: none; }
+  }
+  .print-btn {
+    display: block;
+    margin: 12px auto;
+    padding: 8px 16px;
+    font-size: 11pt;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <button class="print-btn no-print" onclick="window.print()">Print this sheet</button>
+
+  <h1>Brindlemoor Adventure</h1>
+  <p class="subtitle">Character Sheet and Mechanics</p>
+
+  <!-- CHARACTER SHEET -->
+  <div class="keep">
+    <div class="row">
+      <strong>Hero Name:</strong> <span class="field wide"></span>
+      </div>
+    <div class="row">
+      <strong>Class:</strong> <span class="field wide"></span>
+    </div>
+
+    <div class="row">
+      <strong>Heart Points:</strong>
+      <span class="boxes">☐☐☐☐☐☐☐☐☐☐☐☐</span>
+      <span class="hint">(start with 12, check off as you take damage)</span>
+    </div>
+
+    <div class="row">
+      <strong>Special Ability:</strong> <span class="field wide"></span>
+      <div class="hint">Each class has one. See the class table below.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <h3>Skill Bonuses</h3>
+        <div class="stat-line"><span>Strength</span><span class="field"></span></div>
+        <div class="stat-line"><span>Stealth</span><span class="field"></span></div>
+        <div class="stat-line"><span>Wisdom</span><span class="field"></span></div>
+        <div class="stat-line"><span>Charm</span><span class="field"></span></div>
+        <div class="stat-line"><span>Smarts</span><span class="field"></span></div>
+        <div class="hint" style="margin-top:4px;">Split +5 among the five skills.</div>
+      </div>
+      <div class="box">
+        <h3>Items (carry 3)</h3>
+        <ol>
+          <li><span class="field" style="min-width:2.2in;"></span></li>
+          <li><span class="field" style="min-width:2.2in;"></span></li>
+          <li><span class="field" style="min-width:2.2in;"></span></li>
+        </ol>
+        <div style="margin-top:8px;"><strong>Companion:</strong> <span class="field" style="min-width:1.5in;"></span></div>
+        <div class="hint">A friend, animal, or sprite who helps once per adventure.</div>
+        <div style="margin-top:8px;"><strong>Spell Slots:</strong> ☐ ☐ ☐ ☐ ☐ <span class="hint">(Wizard, Cleric, Bard: 5 total)</span></div>
+    <div style="margin-top:8px;"><strong>Spells</strong> <span class="hint">(start with 2, chosen from your class list)</span></div>
+    <div style="display:block;width:100%;border-bottom:1px solid #1a1a1a;height:1.3em;margin:8px 0;"></div>
+    <div style="display:block;width:100%;border-bottom:1px solid #1a1a1a;height:1.3em;margin:8px 0;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="keep" style="margin-top:6px;">
+    <h2>Our Heroes</h2>
+    <div class="box">
+      <h3>Melodius the Mocking (Parent, Bard)</h3>
+      <p><strong>Heart Points:</strong> 14 (parent shield rule applies)</p>
+      <p><strong>Skill bonuses:</strong> Strength +2, Stealth +2, Wisdom 0, Charm +3, Smarts 0</p>
+      <p><strong>Spells:</strong> Calm Words, Lullaby</p>
+      <p><strong>Special ability:</strong> Inspiration: give one ally advantage on a roll, once per act.</p>
+    </div>
+    <div class="box" style="margin-top:8px;">
+      <h3>Zephyr the Buttsniffer (Child, Fighter)</h3>
+      <p><strong>Heart Points:</strong> 12</p>
+      <p><strong>Skill bonuses:</strong> Strength +2, Stealth +2, Wisdom +1, Charm +2, Smarts 0</p>
+      <p><strong>Spells:</strong> None</p>
+      <p><strong>Special ability:</strong> Second Wind: once per act, regain 4 Heart Points.</p>
+    </div>
+    <div class="box" style="margin-top:8px;">
+      <h3>Tristanicus (Child, Wizard)</h3>
+      <p><strong>Heart Points:</strong> 12</p>
+      <p><strong>Skill bonuses:</strong> Smarts +4, Wisdom +1, Stealth +2, Strength +0, Charm +0 (Smarts +2 from the wizard class, plus the +5 split)</p>
+      <p><strong>Spells:</strong> Magic Missile, Mage Hand</p>
+      <p><strong>Special ability:</strong> Spellbook: knows the three wizard spells above.</p>
+    </div>
+    <div class="box" style="margin-top:8px;">
+      <h3>Lucas (Child, Cleric)</h3>
+      <p><strong>Heart Points:</strong> 12</p>
+      <p><strong>Skill bonuses:</strong> Strength +2, Stealth +1, Wisdom +2, Charm +1, Smarts +1</p>
+      <p><strong>Spells:</strong> Healing Word, Bless</p>
+      <p><strong>Special ability:</strong> Healing Word: restore 3 Heart Points to one hero, twice per act.</p>
+    </div>
+    <p class="hint">More premade heroes will be added here.</p>
+  </div>
+
+  
+  <!-- CORE MECHANICS -->
+  <h2 style="page-break-before: always;">Core Mechanics</h2>
+
+  <div class="grid-2">
+    <div>
+      <p><strong>Dice</strong></p>
+      <ul>
+        <li><strong>d20:</strong> Big moments: fights, daring leaps, tricky spells.</li>
+        <li><strong>d6:</strong> Small moments: finding clues, searching rooms, quick guesses.</li>
+        <li><strong>Skill check:</strong> Roll d20, add your bonus, meet or beat the target. Easy 10, Hard 15, Very Hard 20.</li>
+        <li><strong>Advantage:</strong> Roll two d20, keep the higher.</li>
+        <li><strong>Disadvantage:</strong> Roll two d20, keep the lower.</li>
+        <li><strong>Natural 20:</strong> Critical success. Turn to "Lucky Break."</li>
+        <li><strong>Natural 1:</strong> Fumble. Turn to "Oops."</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>Heart Points</strong></p>
+      <ul>
+        <li>Start every adventure with 12.</li>
+        <li>Monsters deal 1 to 6 damage.</li>
+        <li>At 0, you are knocked out, not out of the story. Turn to "Rescued" and return with 3.</li>
+        <li><strong>Healing:</strong> Potion restores 4. Cleric's Healing Word restores 3. A campfire rest restores all points once per act.</li>
+      </ul>
+
+      <p><strong>Combat</strong></p>
+      <ol>
+        <li>Initiative: d20 plus Stealth. Highest goes first.</li>
+        <li>On your turn, pick one: Attack (d20 + Strength), Use Item, Cast Spell, or Try Something Clever.</li>
+        <li>Hit: meet the monster's Armor number, then roll your damage die (d6).</li>
+        <li><strong>Monster attacks:</strong> roll d20 with no bonus. On a 10 or higher, the hit lands. Armor bonuses raise the number needed (+1 Armor means 11 or higher).</li>
+        <li>The fight ends when the monster hits 0 or the party escapes.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="keep" style="margin-top:6px;">
+    <p><strong>Skills</strong></p>
+    <table>
+      <tr><th style="width:18%;">Skill</th><th>Use it for</th></tr>
+      <tr><td>Strength</td><td>Breaking doors, climbing, lifting heavy things.</td></tr>
+      <tr><td>Stealth</td><td>Sneaking, hiding, dodging traps.</td></tr>
+      <tr><td>Wisdom</td><td>Noticing clues, sensing danger, understanding animals.</td></tr>
+      <tr><td>Charm</td><td>Talking people around, making friends, bluffing.</td></tr>
+      <tr><td>Smarts</td><td>Solving riddles, reading old scrolls, knowing monster weaknesses.</td></tr>
+    </table>
+  </div>
+
+  <!-- CLASSES -->
+  <h2>Classes and Special Abilities</h2>
+  <table class="keep">
+    <tr><th style="width:15%;">Class</th><th style="width:55%;">Special Ability</th><th>Starting Bonus</th></tr>
+    <tr><td><strong>Fighter</strong></td><td>Second Wind: once per act, regain 4 Heart Points.</td><td>Strength +2</td></tr>
+    <tr><td><strong>Rogue</strong></td><td>Sneak Attack: add +2 damage when you have advantage.</td><td>Stealth +2</td></tr>
+    <tr><td><strong>Wizard</strong></td><td>Spellbook (Wizard only): the eight wizard spells listed below.</td><td>Smarts +2</td></tr>
+    <tr><td><strong>Cleric</strong></td><td>Healing Word: restore 3 Heart Points to one hero, twice per act.</td><td>Wisdom +2</td></tr>
+    <tr><td><strong>Ranger</strong></td><td>Animal Friend: your companion gets +1 to all rolls.</td><td>Wisdom +2</td></tr>
+    <tr><td><strong>Bard</strong></td><td>Inspiration: give one ally advantage on a roll, once per act.</td><td>Charm +2</td></tr>
+  </table>
+
+  <!-- ITEMS, COMPANIONS, SPELLS -->
+  <div class="grid-2" style="margin-top:6px;">
+    <div class="keep">
+      <p><strong>Items</strong></p>
+      <ul>
+        <li><strong>Health Potion:</strong> restores 4 Heart Points.</li>
+        <li><strong>Rope:</strong> auto-succeeds on one climbing check.</li>
+        <li><strong>Lantern:</strong> reveals hidden things in dark rooms.</li>
+        <li><strong>Lucky Coin:</strong> reroll one failed roll.</li>
+        <li><strong>Map:</strong> skip one choice-based detour.</li>
+      </ul>
+      <p><strong>Companions</strong></p>
+      <ul>
+        <li><strong>Pip the Sprite:</strong> finds hidden doors.</li>
+        <li><strong>Brisk the Wolf:</strong> +2 to Strength checks.</li>
+        <li><strong>Tobbin the Owl:</strong> scouts ahead for Wisdom checks.</li>
+        <li><strong>Mira the Squire:</strong> carries one extra item.</li>
+      </ul>
+    </div>
+    <div class="keep">
+      <p><strong>Spell Quick Reference</strong></p>
+      <p><strong>General spell rules</strong></p>
+      <ul>
+        <li>Each spell uses one spell slot unless noted otherwise.</li>
+        <li>Spell slots refill at each campfire rest.</li>
+        <li>Spellcasting skill: Wizards use Smarts, Clerics use Wisdom, and Bards use Charm. Add that skill bonus to any spell that calls for a roll.</li>
+        <li>Each class knows only the spells listed for it. Heroes start with 2 spells, chosen from their class list.</li>
+      </ul>
+      <p><strong>Wizard spells (8)</strong></p>
+      <ul>
+        <li><strong>Light:</strong> lights up a dark room for the scene. No roll.</li>
+        <li><strong>Feather Fall:</strong> float safely down from any height. No roll.</li>
+        <li><strong>Magic Missile:</strong> roll d6 for damage. Hits automatically.</li>
+        <li><strong>Mage Hand:</strong> move a small object up to 10 feet away, like a key or a lantern, without touching it. Uses one spell slot.</li>
+        <li><strong>Arcane Shield:</strong> one hero gets +2 Armor until the end of the scene. Uses one spell slot.</li>
+        <li><strong>Thunderclap:</strong> roll d6. Every monster in the scene takes half that damage, rounded up. Uses one spell slot.</li>
+        <li><strong>Identify:</strong> learn what a magic item does before using it. No roll.</li>
+        <li><strong>Fog Cloud:</strong> fill the room with fog. All heroes get advantage on their next Stealth check. Uses one spell slot.</li>
+      </ul>
+      <p><strong>Cleric spells (8)</strong></p>
+      <ul>
+        <li><strong>Healing Word:</strong> restore 2 Heart Points to one hero.</li>
+        <li><strong>Bless:</strong> one hero adds +2 to their next roll.</li>
+        <li><strong>Sacred Ward:</strong> one hero takes 2 less damage from the next hit.</li>
+        <li><strong>Guardian Light:</strong> if one hero would drop to 0 Heart Points, they drop to 1 instead. Uses one spell slot.</li>
+        <li><strong>Calm Spirit:</strong> end one whisper or fear effect on one hero. Uses one spell slot.</li>
+        <li><strong>Sanctuary:</strong> one hero cannot be attacked by monsters for one turn. Uses one spell slot.</li>
+        <li><strong>Spirit Bond:</strong> move up to 2 Heart Points from one hero to another. Uses one spell slot.</li>
+        <li><strong>Lantern of Faith:</strong> reveal hidden doors and traps in one room. No roll.</li>
+      </ul>
+      <p><strong>Bard spells (8)</strong></p>
+      <ul>
+        <li><strong>Lullaby:</strong> one monster skips its next turn.</li>
+        <li><strong>Calm Words:</strong> a Charm check (target 12) lets the party end a fight without damage.</li>
+        <li><strong>Song of Courage:</strong> every hero gets advantage on their next roll.</li>
+        <li><strong>Mocking Verse:</strong> one monster's next attack has disadvantage. Uses one spell slot.</li>
+        <li><strong>Ballad of Brindlemoor:</strong> every hero regains 1 Heart Point. Uses one spell slot.</li>
+        <li><strong>Echoing Call:</strong> one hero takes a second turn in the same round. Uses one spell slot.</li>
+        <li><strong>Riddle Song:</strong> ask one question about a monster or puzzle and get a hint. No roll.</li>
+        <li><strong>Fanfare:</strong> the party gets advantage on its next Stealth or Charm check. Uses one spell slot.</li>
+      </ul>
+
+      <div class="box" style="margin-top:10px;">
+        <h3>Setup Checklist</h3>
+        <ol>
+          <li>Pick a class and write your name.</li>
+          <li>Split your +5 skill bonus.</li>
+          <li>Pick 3 items and one companion.</li>
+          <li>Set Heart Points to 12.</li>
+          <li>Read the first section and begin!</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
